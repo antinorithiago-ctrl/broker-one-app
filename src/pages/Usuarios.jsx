@@ -3,8 +3,8 @@ import { api } from '../api'
 import { useAuth } from '../auth'
 import { Field, Icon, ICONS, Modal, Spinner, Topbar, useToast } from '../ui'
 
-const NIVEIS = { 1: 'Colaborador', 2: 'Líder de frente', 3: 'Gerência Mesa Corporate', 4: 'Head', 5: 'Admin' }
-const FRENTES = { '': '—', credito: 'Soluções de Crédito', cambio_derivativos: 'Câmbio e Derivativos', investor: 'Investor Corporate' }
+const NIVEIS = { 1: 'Colaborador', 2: 'Líder de frente', 3: 'Gerência', 4: 'Head', 5: 'Admin' }
+const FRENTES = { '': '—', cambio_derivativos: 'Câmbio e Derivativos', seguros: 'Seguros Corporate', investor: 'Investor PJ', credito: 'Crédito PJ' }
 
 function UserModal({ u, onClose, onSaved }) {
   const toast = useToast()
@@ -67,7 +67,7 @@ export default function Usuarios() {
               <tbody>{list.map((u) => (
                 <tr key={u.id}>
                   <td className="mono">{u.username}</td><td>{u.name}</td><td>{u.email || '—'}</td>
-                  <td><span className="chip chip-coral">{u.nivel} · {u.nivel_label}</span></td><td>{u.frente_label || '—'}</td>
+                  <td><span className="chip chip-blue">{u.nivel} · {u.nivel_label}</span></td><td>{u.frente_label || '—'}</td>
                   <td><span className={'chip ' + (u.ativo ? 'chip-green' : 'chip-gray')}>{u.ativo ? 'Ativo' : 'Inativo'}</span></td>
                   <td><div className="row">
                     <button className="btn btn-ghost btn-sm" onClick={() => setEdit(u)}>Editar</button>

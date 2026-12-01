@@ -3,7 +3,7 @@ import { api } from '../api'
 import { useAuth } from '../auth'
 import { Field, Icon, ICONS, Modal, Spinner, Topbar, useToast } from '../ui'
 
-const VAZIO = { conta_xp: '', nome: '', assessor: '', lider: '', filial: '', regional: '', quem_atende: '' }
+const VAZIO = { conta_xp: '', nome: '', cnpj: '', assessor: '', lider: '', filial: '', regional: '', quem_atende: '' }
 
 function ClienteModal({ c, onClose, onSaved }) {
   const toast = useToast()
@@ -24,6 +24,7 @@ function ClienteModal({ c, onClose, onSaved }) {
       <div className="form-grid">
         <Field label="Conta XP *"><input type="text" value={f.conta_xp || ''} readOnly={!!c.id} onChange={(e) => set('conta_xp', e.target.value)} /></Field>
         <Field label="Nome do cliente *"><input type="text" value={f.nome || ''} onChange={(e) => set('nome', e.target.value)} /></Field>
+        <Field label="CNPJ"><input type="text" value={f.cnpj || ''} onChange={(e) => set('cnpj', e.target.value)} placeholder="00.000.000/0000-00" /></Field>
         <Field label="Assessor"><input type="text" value={f.assessor || ''} onChange={(e) => set('assessor', e.target.value)} /></Field>
         <Field label="Líder"><input type="text" value={f.lider || ''} onChange={(e) => set('lider', e.target.value)} /></Field>
         <Field label="Filial"><input type="text" value={f.filial || ''} onChange={(e) => set('filial', e.target.value)} /></Field>
@@ -64,7 +65,7 @@ export default function Clientes() {
   return (
     <div className="page active" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
       <Topbar title="Clientes" sub={data ? `${data.total} cadastrados` : ''} right={<>
-        <input type="text" placeholder="Buscar conta, nome ou assessor" value={q} onChange={(e) => setQ(e.target.value)} style={{ width: 260 }} />
+        <input type="text" placeholder="Buscar conta, nome, CNPJ ou assessor" value={q} onChange={(e) => setQ(e.target.value)} style={{ width: 260 }} />
         {user.nivel >= 3 && <label className="btn btn-ghost btn-sm" style={{ cursor: 'pointer' }}><Icon d={ICONS.upload} /> Importar planilha<input type="file" accept=".xlsx,.xlsm,.csv" hidden onChange={importar} /></label>}
         <button className="btn btn-primary btn-sm" onClick={() => setEdit({ ...VAZIO })}><Icon d={ICONS.plus} /> Novo</button>
       </>} />
@@ -72,21 +73,21 @@ export default function Clientes() {
         {!data ? <Spinner /> : (
           <div className="table-container" style={{ overflowX: 'auto' }}>
             <table className="data-table">
-              <thead><tr><th>Conta XP</th><th>Nome</th><th>Assessor</th><th>Líder</th><th>Filial</th><th>Regional</th><th>Quem atende</th><th /></tr></thead>
+              <thead><tr><th>Conta XP</th><th>Nome</th><th>CNPJ</th><th>Assessor</th><th>Líder</th><th>Filial</th><th>Regional</th><th>Quem atende</th><th /></tr></thead>
               <tbody>
                 {data.itens.map((c) => (
                   <tr key={c.id} className="click" onClick={() => setEdit(c)}>
-                    <td className="mono">{c.conta_xp}</td><td>{c.nome}</td><td>{c.assessor || '—'}</td><td>{c.lider || '—'}</td><td>{c.filial || '—'}</td><td>{c.regional || '—'}</td>
-                    <td>{c.quem_atende ? <span className="chip chip-coral">{c.quem_atende}</span> : '—'}</td>
+                    <td className="mono">{c.conta_xp}</td><td>{c.nome}</td><td className="mono">{c.cnpj || '—'}</td><td>{c.assessor || '—'}</td><td>{c.lider || '—'}</td><td>{c.filial || '—'}</td><td>{c.regional || '—'}</td>
+                    <td>{c.quem_atende ? <span className="chip chip-blue">{c.quem_atende}</span> : '—'}</td>
                     <td>{user.nivel >= 3 && <button className="btn btn-danger-ghost btn-sm" onClick={(e) => { e.stopPropagation(); del(c) }}>Excluir</button>}</td>
                   </tr>
                 ))}
-                {data.itens.length === 0 && <tr><td colSpan={8} className="muted" style={{ textAlign: 'center', padding: 30 }}>Nenhum cliente encontrado.</td></tr>}
+                {data.itens.length === 0 && <tr><td colSpan={9} className="muted" style={{ textAlign: 'center', padding: 30 }}>Nenhum cliente encontrado.</td></tr>}
               </tbody>
             </table>
           </div>
         )}
-        {user.nivel >= 3 && <p className="muted small" style={{ marginTop: 10 }}>Importação: colunas reconhecidas — Conta XP, Nome cliente, Assessor, Líder, Filial, Regional, Quem atende. Clientes já existentes (mesma conta) são atualizados.</p>}
+        {user.nivel >= 3 && <p className="muted small" style={{ marginTop: 10 }}>Importação: colunas reconhecidas — Conta XP, Nome cliente, CNPJ, Assessor, Líder, Filial, Regional, Quem atende. Clientes já existentes (mesma conta) são atualizados.</p>}
       </div>
       {edit && <ClienteModal c={edit} onClose={() => setEdit(null)} onSaved={() => { setEdit(null); load() }} />}
     </div>

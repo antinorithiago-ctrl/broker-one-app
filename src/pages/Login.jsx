@@ -17,43 +17,33 @@ export default function Login() {
   }
 
   return (
-    <div className="lg-shell">
-      <div className="lg-brand">
-        <img className="lg-brand-mark" src="/blue3-mark-white.png" alt="" aria-hidden="true" />
-        <div className="lg-logo-row">
-          <img src="/blue3-wordmark-white.png" alt="Blue3" />
-          <span>Empresas</span>
-        </div>
-        <div className="lg-hero">
-          <div className="lg-kicker">Mesa Corporate</div>
-          <h1>Crédito, câmbio e liquidez para empresas.</h1>
-          <p>Simule, acompanhe e execute as operações da mesa em um só lugar.</p>
-        </div>
-        <div className="lg-foot">Blue3 Investimentos · Assessoria XP</div>
-      </div>
-
-      <div className="lg-form-wrap">
-        <form className="lg-card" onSubmit={submit}>
+    <div className="login-shell">
+      <form onSubmit={submit} className="login-card">
+        <div className="row" style={{ gap: 12, marginBottom: 28 }}>
+          <img src="/logo.png" alt="" style={{ width: 46, height: 46, borderRadius: 13 }} />
           <div>
-            <img className="lg-icon" src="/logo.png" alt="" />
-            <h2>Acesse sua conta</h2>
-            <p className="lg-sub">Entre com seu usuário para acessar a mesa.</p>
+            <div style={{ fontSize: 17, fontWeight: 800, letterSpacing: '-.02em', lineHeight: 1.1 }}>BROKER <span style={{ color: 'var(--primary)' }}>ONE</span></div>
+            <div className="muted" style={{ fontSize: 10, letterSpacing: '.12em', textTransform: 'uppercase', marginTop: 3, fontWeight: 700 }}>Blue3 Empresas</div>
           </div>
-          <div>
-            <label className="lg-field" htmlFor="lu">Usuário
-              <input id="lu" type="text" value={u} onChange={(e) => setU(e.target.value)} placeholder="seu.usuario" autoComplete="username" autoFocus />
-            </label>
-            <label className="lg-field" htmlFor="lp">Senha
-              <div style={{ position: 'relative' }}>
-                <input id="lp" type={show ? 'text' : 'password'} value={p} onChange={(e) => setP(e.target.value)} placeholder="••••••••" autoComplete="current-password" style={{ paddingRight: 72 }} />
-                <button type="button" onClick={() => setShow(!show)} style={{ position: 'absolute', right: 10, top: 14, background: 'none', border: 'none', color: 'var(--coral)', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>{show ? 'ocultar' : 'mostrar'}</button>
-              </div>
-            </label>
-            {err && <div className="alert err" role="alert">{err}</div>}
-            <button className="btn btn-primary lg-submit" disabled={busy} type="submit">{busy ? 'Entrando...' : 'Entrar'}</button>
+        </div>
+        <div style={{ fontSize: 23, fontWeight: 800, color: 'var(--primary)', letterSpacing: '-.02em', marginBottom: 4 }}>Bem-vindo de volta</div>
+        <div className="muted" style={{ fontSize: 12.5, marginBottom: 24 }}>Acesse sua plataforma de gestão.</div>
+        <div className="form-group" style={{ marginBottom: 14 }}>
+          <label className="form-label" htmlFor="lu">Usuário</label>
+          <input id="lu" type="text" value={u} onChange={(e) => setU(e.target.value)} placeholder="seu.usuario" autoComplete="username" autoFocus />
+        </div>
+        <div className="form-group" style={{ marginBottom: 20 }}>
+          <label className="form-label" htmlFor="lp">Senha</label>
+          <div style={{ position: 'relative' }}>
+            <input id="lp" type={show ? 'text' : 'password'} value={p} onChange={(e) => setP(e.target.value)} placeholder="••••••••" autoComplete="current-password" style={{ paddingRight: 64 }} />
+            <button type="button" onClick={() => setShow(!show)} style={{ position: 'absolute', right: 8, top: 7, background: 'none', border: 'none', color: 'var(--text-3)', fontSize: 11, cursor: 'pointer', fontWeight: 700 }}>{show ? 'ocultar' : 'mostrar'}</button>
           </div>
-        </form>
-      </div>
+        </div>
+        {err && <div className="alert err" role="alert">{err}</div>}
+        <button className="btn btn-primary" disabled={busy} type="submit" style={{ padding: 13, width: '100%', fontSize: 14, fontWeight: 800 }}>
+          {busy ? 'Entrando...' : 'Entrar'}
+        </button>
+      </form>
     </div>
   )
 }

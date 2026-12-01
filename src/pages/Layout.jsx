@@ -4,25 +4,27 @@ import { useAuth, avatarKey } from '../auth'
 import { api } from '../api'
 import { Icon, ICONS, Modal, Field, useToast } from '../ui'
 import { initials } from '../format'
+import { FRENTES } from '../frentes'
 
 const I = {
   home: 'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2zM9 22V12h6v10',
-  calc: 'M4 2h16a2 2 0 012 2v16a2 2 0 01-2 2H4a2 2 0 01-2-2V4a2 2 0 012-2zM8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8',
   users: 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75',
-  cog: 'M12 15a3 3 0 100-6 3 3 0 000 6z',
   pilott: 'M3 4h6v16H3zM10.5 4h6v10h-6zM18 4h3v7h-3z',
+  cal: 'M3 6a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2zM16 2v4M8 2v4M3 10h18',
+  folder: 'M3 6a2 2 0 012-2h4l2 3h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z',
+  building: 'M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1',
   logout: 'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9',
 }
 
-function Item({ to, icon, children, end }) {
+function Item({ to, icon, children, end, dot }) {
   return (
     <NavLink to={to} end={end} className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>
-      <Icon d={icon} sw={1.9} />{children}
+      {dot ? <span className="nav-dot" style={{ background: dot }} /> : <Icon d={icon} sw={1.9} />}{children}
     </NavLink>
   )
 }
 const Soon = ({ children }) => (
-  <div className="nav-item disabled"><Icon d={I.calc} sw={1.9} />{children}<span className="nav-soon">em breve</span></div>
+  <div className="nav-item disabled"><Icon d={I.folder} sw={1.9} />{children}<span className="nav-soon">em breve</span></div>
 )
 
 export function Avatar({ user, size }) {
@@ -84,27 +86,29 @@ export default function Layout() {
   const { user, logout, restore } = useAuth()
   const [perfil, setPerfil] = useState(false)
   const nav = useNavigate()
+  const adm = user.nivel >= 5
   return (
     <div id="app-shell" style={{ display: 'flex', width: '100%', height: '100vh', overflow: 'hidden' }}>
       <nav className="sidebar">
         <div className="brand">
-          <img className="brand-wordmark" src="/blue3-wordmark-white.png" alt="Blue3" />
-          <span className="brand-tag">Empresas</span>
+          <img src="/logo.png" alt="" style={{ width: 32, height: 32, borderRadius: 9, flexShrink: 0 }} />
+          <div><div className="brand-text">BROKER <span>ONE</span></div><div className="brand-sub">Blue3 Empresas</div></div>
         </div>
         <div className="sidebar-scroll">
-          <Item to="/" end icon={I.home}>Home</Item>
-          <div className="nav-section-label">Soluções de Crédito</div>
-          <Item to="/termo-caixa" icon={I.calc}>Termo Caixa</Item>
-          <div className="nav-section-label">Câmbio e Derivativos</div>
-          <Soon>Em construção</Soon>
-          <div className="nav-section-label">Investor Corporate</div>
-          <Soon>Em construção</Soon>
+          {adm && <Item to="/" end icon={I.home}>Painel</Item>}
+          {adm && <>
+            <div className="nav-section-label">Frentes</div>
+            {FRENTES.map((f) => <Item key={f.key} to={`/frente/${f.key}`} dot={f.cor}>{f.label}</Item>)}
+            <div className="nav-section-label">Gestão</div>
+            <Item to="/agenda" icon={I.cal}>Agenda</Item>
+            <Item to="/pessoas" icon={I.users}>Pessoas e parceiros</Item>
+          </>}
           <div className="nav-section-label">Produtividade</div>
           <Item to="/pilott" icon={I.pilott}>Pilott</Item>
           <div className="nav-section-label">Cadastros</div>
-          <Item to="/clientes" icon={I.users}>Clientes</Item>
-          {user.nivel >= 5 && <Item to="/parametrizacao" icon={I.cog}>Parametrização</Item>}
-          {user.nivel >= 5 && <Item to="/usuarios" icon={I.users}>Gerenciar Usuários</Item>}
+          <Item to="/clientes" icon={I.building}>Clientes</Item>
+          {adm && <><div className="nav-section-label">Acompanhamento</div><Soon>Dossiê</Soon></>}
+          {adm && <><div className="nav-section-label">Administração</div><Item to="/usuarios" icon={I.users}>Gerenciar Usuários</Item></>}
         </div>
         <div className="sidebar-footer">
           <div className="sidebar-avatar" onClick={() => setPerfil(true)} style={{ cursor: 'pointer', overflow: 'hidden' }} title="Meu perfil"><Avatar user={user} /></div>
