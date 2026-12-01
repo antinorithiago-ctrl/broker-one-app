@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 
 export const Icon = ({ d, size = 15, sw = 2, children }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw} style={{ width: size, height: size, flexShrink: 0 }}>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" style={{ width: size, height: size, flexShrink: 0 }}>
     {d ? <path d={d} /> : children}
   </svg>
 )
