@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../auth'
-import { Icon, Spinner, Topbar, useToast } from '../ui'
+import { Icon, Spinner, useToast } from '../ui'
 import { FRENTE } from '../frentes'
 import { dbr } from '../format'
 
@@ -20,18 +20,26 @@ export default function Home() {
   const h = new Date().getHours()
   const saud = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'
   const nome = (user.name || user.username).split(' ')[0]
-  if (!p) return <div className="page"><Topbar title="Painel" /><Spinner /></div>
+  if (!p) return <div className="page active"><Spinner /></div>
   const tot = (k) => p.frentes.reduce((a, f) => a + f[k], 0)
   return (
-    <div className="page">
-      <Topbar title={`${saud}, ${nome}`} sub="visão das 4 frentes" right={<Link to="/pilott" className="btn btn-primary btn-sm">Abrir Pilott</Link>} />
+    <div className="page active">
       <div className="page-body">
-        <div className="kpis">
-          <div className="kpi-card"><div className="kpi-label">Pautas abertas</div><div className="kpi-value">{tot('pautas_abertas')}</div><div className="kpi-sub">{tot('pautas_alta')} de prioridade alta</div></div>
-          <div className="kpi-card"><div className="kpi-label">Tarefas abertas</div><div className="kpi-value">{tot('tarefas_abertas')}</div><div className="kpi-sub">{tot('aguardando')} aguardando alguém</div></div>
-          <div className="kpi-card"><div className="kpi-label">Tarefas atrasadas</div><div className={'kpi-value' + (tot('tarefas_atrasadas') ? ' red' : '')}>{tot('tarefas_atrasadas')}</div><div className="kpi-sub">prazo vencido</div></div>
-          <div className="kpi-card"><div className="kpi-label">Reuniões em 14 dias</div><div className="kpi-value">{p.reunioes.length}</div><div className="kpi-sub">{p.reunioes_sem_ata.length} passadas sem ata</div></div>
-        </div>
+        <div className="home">
+          <div className="home-head">
+            <div>
+              <div className="home-kicker">Gestão PJ</div>
+              <div className="home-title">{saud}, {nome}</div>
+              <div className="home-date">{new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
+            </div>
+            <Link to="/pilott" className="btn btn-primary" style={{ textDecoration: 'none' }}>Abrir Pilott</Link>
+          </div>
+          <div className="home-kpis">
+            <div className="kpi-card hero"><div className="kpi-label">Pautas abertas</div><div className="kpi-value">{tot('pautas_abertas')}</div><div className="kpi-sub">{tot('pautas_alta')} de prioridade alta</div></div>
+            <div className="kpi-card"><div className="kpi-label">Tarefas abertas</div><div className="kpi-value">{tot('tarefas_abertas')}</div><div className="kpi-sub">{tot('aguardando')} aguardando alguém</div></div>
+            <div className="kpi-card"><div className="kpi-label">Tarefas atrasadas</div><div className={'kpi-value' + (tot('tarefas_atrasadas') ? ' red' : '')}>{tot('tarefas_atrasadas')}</div><div className="kpi-sub">prazo vencido</div></div>
+            <div className="kpi-card"><div className="kpi-label">Reuniões em 14 dias</div><div className="kpi-value">{p.reunioes.length}</div><div className="kpi-sub">{p.reunioes_sem_ata.length} passadas sem ata</div></div>
+          </div>
 
         <div className="frente-grid">
           {p.frentes.map((f) => {
@@ -104,6 +112,7 @@ export default function Home() {
               ))}
             </>}
           </div>
+        </div>
         </div>
       </div>
     </div>

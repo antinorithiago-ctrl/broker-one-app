@@ -1,0 +1,51 @@
+/* ═══════════════════════════════════════════════════════════════
+   Telas de gestão das frentes (Painel, Frente, Agenda, Pessoas).
+   Usa só as variáveis do tema Blue3 Empresas (styles.css) — nada de cor nova.
+═══════════════════════════════════════════════════════════════ */
+.page { display: flex; }
+.chip-blue { background: var(--coral-light); color: var(--coral); }
+.broker-checkbox-label:has(input:checked) { background: var(--coral-light); border-color: var(--coral); color: var(--coral); font-weight: 700; }
+.tab small { font-weight: 700; background: var(--ink-4); border-radius: 100px; padding: 1px 7px; margin-left: 6px; font-size: 10.5px; }
+.tab.active small { background: var(--coral-light); }
+.tabs { background: var(--bg-card); overflow-x: auto; }
+.nav-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; margin: 0 3px; }
+
+/* Painel: usa .home / .home-kpis / .kpi-card.hero do tema */
+.home-kpis .kpi-value.red { color: var(--red); }
+.frente-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.frente-grid .card { padding: 20px; }
+.card.click { cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.card.click:hover { border-color: var(--coral); box-shadow: 0 8px 24px rgba(0,26,97,.10); transform: translateY(-1px); }
+.frente-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.frente-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
+.frente-name { font-size: 16px; font-weight: 800; letter-spacing: -.02em; color: var(--navy); }
+.stat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.stat { background: var(--ink-3); border-radius: 10px; padding: 9px 12px; display: flex; align-items: baseline; gap: 8px; }
+.stat b { font-size: 20px; font-weight: 800; line-height: 1.1; color: var(--navy); letter-spacing: -.02em; }
+.stat b.red { color: var(--red); }
+.stat span { font-size: 10px; color: var(--text-3); font-weight: 700; }
+.section-title { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); margin: 26px 0 10px; }
+.list-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 8px; }
+.list-item.click { cursor: pointer; transition: border-color .15s; }
+.list-item.click:hover { border-color: var(--coral); }
+.list-item .t { font-weight: 700; color: var(--navy); }
+.list-item .s { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+.empty { text-align: center; color: var(--text-3); padding: 28px 12px; font-size: 13px; background: var(--bg-card); border: 1px dashed var(--border-2); border-radius: var(--radius-lg); }
+.datebox { width: 46px; text-align: center; background: var(--coral-light); color: var(--coral); border-radius: 10px; padding: 6px 0; flex-shrink: 0; }
+.datebox b { display: block; font-size: 17px; line-height: 1; font-weight: 800; }
+.datebox span { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+.datebox.hoje { background: var(--coral); color: #fff; }
+.pessoa-av { width: 38px; height: 38px; border-radius: 50%; background: var(--coral-light); color: var(--coral); font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.page-title-sub { font-weight: 500; color: var(--text-3); }
+.modal-footer { align-items: center; }
+
+/* Cartões do Pilott: altura livre (têm frente/pessoa/prazo) */
+.k-card { height: auto; min-height: 0; max-height: none; overflow: visible; display: block; }
+.k-card-title { display: block; overflow: visible; -webkit-line-clamp: unset; font-size: 13px; }
+.k-card .row.wrap { margin-top: 8px; }
+.k-col { max-height: none; }
+
+/* Selects com seta (o tema base remove a aparência nativa) */
+select { appearance: none; -webkit-appearance: none; padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235B6A92' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; cursor: pointer; }
