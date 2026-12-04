@@ -4,7 +4,7 @@ import { api } from '../api'
 import { useAuth } from '../auth'
 import { Icon, Spinner, useToast } from '../ui'
 import { FRENTE } from '../frentes'
-import { dbr } from '../format'
+import { brlShort, dbr } from '../format'
 
 export const diaMes = (iso) => {
   const d = new Date(iso + 'T12:00:00')
@@ -47,7 +47,7 @@ export default function Home() {
             return (
               <div key={f.key} className="card click" onClick={() => nav(`/frente/${f.key}`)}>
                 <div className="frente-head">
-                  <div className="frente-icon" style={{ background: m.cor }}><Icon d={m.icon} size={21} sw={1.8} /></div>
+                  <div className="frente-icon" style={{ background: m.cor }}><Icon d={m.icon} size={17} /></div>
                   <div className="frente-name">{f.label}</div>
                 </div>
                 <div className="stat-row">
@@ -56,6 +56,7 @@ export default function Home() {
                   <div className="stat"><b className={f.tarefas_atrasadas ? 'red' : ''}>{f.tarefas_abertas}</b><span>tarefas</span></div>
                   <div className="stat"><b>{f.pessoas}</b><span>pessoas</span></div>
                 </div>
+                {f.operacoes && <div className="small" style={{ marginBottom: 8 }}><b>{f.operacoes.abertas}</b> operações em aberto · {brlShort(f.operacoes.volume_aberto)} · <b>{f.operacoes.liquidadas_mes}</b> liquidadas no mês{f.operacoes.followups_atrasados ? <> · <span style={{ color: 'var(--red)' }}>{f.operacoes.followups_atrasados} follow-ups atrasados</span></> : null}</div>}
                 <div className="small muted">
                   {f.proxima_reuniao ? <>Próxima reunião: <b style={{ color: 'var(--text)' }}>{f.proxima_reuniao.titulo}</b> · {dbr(f.proxima_reuniao.data)}{f.proxima_reuniao.hora ? ` ${f.proxima_reuniao.hora}` : ''}</> : 'Sem reunião agendada nos próximos 14 dias'}
                 </div>

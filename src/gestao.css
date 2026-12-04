@@ -49,3 +49,49 @@
 select { appearance: none; -webkit-appearance: none; padding-right: 32px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235B6A92' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 12px center; cursor: pointer; }
+
+/* Crédito PJ · Operações (Termo Caixa) */
+.ops-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; max-width: 760px; }
+.ops-kpis .card { padding: 12px 16px; }
+.ops-kpis .kpi-value { font-size: 22px; }
+.map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 14px; }
+.map-grid .hint { font-size: 10.5px; color: var(--text-3); margin-top: 2px; }
+.step-title { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--navy); margin: 18px 0 10px; }
+.step-title i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--coral); color: #fff; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+.scroll-x { overflow-x: auto; }
+
+/* Mesa de Crédito: funil, solicitações, análise */
+.ops-kpis.wide { max-width: none; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.ops-kpis .kpi-value.red { color: var(--red); }
+.fil-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.fil-bar input[type=text], .fil-bar select { width: auto; min-width: 150px; }
+.crm-board.quatro { display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: 14px; min-width: 1000px; }
+.crm-board.quatro .k-col { min-width: 0; }
+.k-card .sub-chip { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 100px; background: var(--ink-4); color: var(--text-2); }
+.k-card .sub-chip.parado { background: rgba(11,27,77,.06); color: var(--text-3); font-style: italic; }
+.k-card.parado { opacity: .72; }
+.k-card .money { font-weight: 800; color: var(--navy); margin-top: 4px; }
+.flag-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.reg-box { background: var(--ink-3); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px 14px; margin: 10px 0 14px; }
+.reg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 16px; font-size: 12.5px; }
+.reg-grid span { display: block; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+.reg-grid b { color: var(--navy); font-weight: 700; }
+.tl-ico { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 1px 7px; border-radius: 100px; margin-right: 6px; background: var(--ink-4); color: var(--text-3); }
+.tl-ico.devolutiva { background: var(--coral-light); color: var(--coral); }
+.tl-ico.etapa { background: var(--yellow-bg); color: var(--yellow); }
+.tl-ico.registro { background: var(--red-bg); color: var(--red); }
+.tl-ico.simulacao { background: var(--green-bg); color: var(--green); }
+.tl-txt { white-space: pre-wrap; }
+.compose { border: 1px solid var(--border-2); border-radius: var(--radius-lg); padding: 12px; margin: 10px 0 14px; background: var(--bg-card); }
+.compose .seg { margin-bottom: 10px; }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 150px; padding: 8px 4px 0; }
+.bars .b { flex: 1; min-width: 14px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.bars .b i { display: block; width: 100%; background: var(--coral); border-radius: 4px 4px 0 0; min-height: 2px; }
+.bars .b small { font-size: 9.5px; color: var(--text-3); margin-top: 4px; white-space: nowrap; }
+.bars .b em { font-style: normal; font-size: 9.5px; color: var(--navy); font-weight: 700; margin-bottom: 2px; }
+.hbar { height: 6px; background: var(--ink-4); border-radius: 100px; overflow: hidden; min-width: 70px; }
+.hbar i { display: block; height: 100%; background: var(--coral); border-radius: 100px; }
+.an-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+@media (max-width: 1100px) { .an-grid { grid-template-columns: 1fr; } }
+.data-table tr.click { cursor: pointer; }
+.data-table tr.click:hover td { background: var(--bg-hover); }

@@ -156,7 +156,7 @@ export function PautaModal({ item, frente, produtos, pessoas, onClose, onSaved }
 export function ReuniaoModal({ item, frente, pessoas, onClose, onSaved }) {
   const toast = useToast()
   const base = item.reuniao_id ? { ...item, id: item.reuniao_id, data: item.data } : item
-  const [f, setF] = useState({ frente: frente || 'cambio_derivativos', titulo: '', data: todayISO(), hora: '', recorrencia: 'nenhuma', fim_recorrencia: '', local: '', pauta_texto: '', pessoas: [], ...base, hora: base.hora || '', fim_recorrencia: base.fim_recorrencia || '', local: base.local || '' })
+  const [f, setF] = useState({ frente: frente || 'cambio_derivativos', titulo: '', data: todayISO(), hora: '', recorrencia: 'nenhuma', fim_recorrencia: '', pauta_texto: '', pessoas: [], ...base, hora: base.hora || '', fim_recorrencia: base.fim_recorrencia || '', local: base.local || '' })
   const [ata, setAta] = useState(item.ata || '')
   const [real, setReal] = useState(!!item.realizada)
   const s = useSalvar(onSaved, onClose)

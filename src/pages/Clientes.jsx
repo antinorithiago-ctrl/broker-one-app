@@ -3,7 +3,7 @@ import { api } from '../api'
 import { useAuth } from '../auth'
 import { Field, Icon, ICONS, Modal, Spinner, Topbar, useToast } from '../ui'
 
-const VAZIO = { conta_xp: '', nome: '', cnpj: '', assessor: '', lider: '', filial: '', regional: '', quem_atende: '' }
+const VAZIO = { conta_xp: '', nome: '', cnpj: '', assessor: '', banker: '', lider: '', filial: '', regional: '', quem_atende: '' }
 
 function ClienteModal({ c, onClose, onSaved }) {
   const toast = useToast()
@@ -26,6 +26,7 @@ function ClienteModal({ c, onClose, onSaved }) {
         <Field label="Nome do cliente *"><input type="text" value={f.nome || ''} onChange={(e) => set('nome', e.target.value)} /></Field>
         <Field label="CNPJ"><input type="text" value={f.cnpj || ''} onChange={(e) => set('cnpj', e.target.value)} placeholder="00.000.000/0000-00" /></Field>
         <Field label="Assessor"><input type="text" value={f.assessor || ''} onChange={(e) => set('assessor', e.target.value)} /></Field>
+        <Field label="Banker (nome)"><input type="text" value={f.banker || ''} onChange={(e) => set('banker', e.target.value)} /></Field>
         <Field label="Líder"><input type="text" value={f.lider || ''} onChange={(e) => set('lider', e.target.value)} /></Field>
         <Field label="Filial"><input type="text" value={f.filial || ''} onChange={(e) => set('filial', e.target.value)} /></Field>
         <Field label="Regional"><input type="text" value={f.regional || ''} onChange={(e) => set('regional', e.target.value)} /></Field>

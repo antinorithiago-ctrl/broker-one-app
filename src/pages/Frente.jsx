@@ -3,11 +3,25 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { api } from '../api'
 import { Icon, ICONS, Spinner, Topbar, useToast } from '../ui'
 import { FRENTE } from '../frentes'
-import { dbr } from '../format'
+import { brl, brlShort, dbr, pct } from '../format'
 import { PautaModal, ProdutoModal, PessoaModal, PAUTA_STATUS, PRIO_CHIP, PRIO_LABEL, PROD_STATUS } from './gestaoModals'
 import { PessoaCard } from './Pessoas'
 import { AgendaView } from './Agenda'
 import { todayISO } from '../format'
+import Analise from './credito/Analise'
+
+function OperacoesGerencial() {
+  return (
+    <div>
+      <div className="list-item click" onClick={() => { window.location.hash = '#/credito/mesa' }} style={{ maxWidth: 760 }}>
+        <div style={{ flex: 1 }}><div className="t">Mesa de Crédito</div><div className="s">Solicitações, funil, simulador do Termo Caixa e importação da planilha</div></div>
+        <span className="chip chip-blue">Abrir</span>
+      </div>
+      <div className="section-title" style={{ marginTop: 18 }}>Produção por produto e período</div>
+      <Analise />
+    </div>
+  )
+}
 
 const ST_PAUTA = { aberta: 'chip-blue', em_andamento: 'chip-blue', aguardando: 'chip-yellow', resolvida: 'chip-green' }
 const ST_TASK = { urgente: 'Urgência', a_fazer: 'A fazer', em_andamento: 'Em andamento', aguardando: 'Aguardando', concluido: 'Concluído' }
@@ -39,7 +53,7 @@ export default function Frente() {
   const nomePes = Object.fromEntries((pessoasTodas || []).map((p) => [p.id, p.nome]))
   const abertas = (pautas || []).filter((p) => p.status !== 'resolvida')
   const resolvidas = (pautas || []).filter((p) => p.status === 'resolvida')
-  const tabela = [['pautas', 'Pautas', abertas.length], ['produtos', 'Produtos', produtos?.length], ['pessoas', 'Pessoas e parceiros', pessoas.length], ['agenda', 'Agenda'], ['tarefas', 'Tarefas', (tarefas || []).filter((t) => t.status !== 'concluido').length]]
+  const tabela = [['pautas', 'Pautas', abertas.length], ['produtos', 'Produtos', produtos?.length], ['pessoas', 'Pessoas e parceiros', pessoas.length], ['agenda', 'Agenda'], ...(key === 'credito' ? [['operacoes', 'Operações']] : []), ['tarefas', 'Tarefas', (tarefas || []).filter((t) => t.status !== 'concluido').length]]
   const novo = { pautas: 'Nova pauta', produtos: 'Novo produto', pessoas: 'Nova pessoa' }[tab]
   const fechar = () => { setEdit(null); load() }
   const hoje = todayISO()
@@ -77,6 +91,8 @@ export default function Frente() {
         )))}
 
         {tab === 'pessoas' && (!pessoasTodas ? <Spinner /> : pessoas.length === 0 ? <div className="empty">Ninguém vinculado a esta frente ainda. Cadastre o time e os parceiros.</div> : pessoas.map((p) => <PessoaCard key={p.id} p={p} onClick={() => setEdit({ kind: 'pessoas', ...p })} />))}
+
+        {tab === 'operacoes' && <OperacoesGerencial />}
 
         {tab === 'agenda' && <AgendaView frente={key} pessoas={pessoasTodas || []} reload={load} />}
 

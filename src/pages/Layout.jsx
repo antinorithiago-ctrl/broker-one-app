@@ -5,22 +5,23 @@ import { api } from '../api'
 import { Icon, ICONS, Modal, Field, useToast } from '../ui'
 import { initials } from '../format'
 import { FRENTES } from '../frentes'
-import { B3_ICONS } from '../icons'
 
 const I = {
   home: 'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2zM9 22V12h6v10',
   users: 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75',
-  pilott: B3_ICONS.pilott,
+  pilott: 'M3 4h6v16H3zM10.5 4h6v10h-6zM18 4h3v7h-3z',
   cal: 'M3 6a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2zM16 2v4M8 2v4M3 10h18',
   folder: 'M3 6a2 2 0 012-2h4l2 3h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z',
   building: 'M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1',
+  coin: 'M12 2a10 10 0 100 20 10 10 0 000-20zM9 9.5a3 3 0 013-1.5c1.7 0 3 1 3 2.3 0 3-6 1.7-6 4.7 0 1.3 1.3 2.5 3 2.5a3 3 0 003-1.5M12 6v2M12 16v2',
+  sliders: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
   logout: 'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9',
 }
 
-function Item({ to, icon, children, end }) {
+function Item({ to, icon, children, end, dot }) {
   return (
     <NavLink to={to} end={end} className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>
-      <Icon d={icon} sw={1.8} size={17} />{children}
+      {dot ? <span className="nav-dot" style={{ background: dot }} /> : <Icon d={icon} sw={1.9} />}{children}
     </NavLink>
   )
 }
@@ -88,6 +89,7 @@ export default function Layout() {
   const [perfil, setPerfil] = useState(false)
   const nav = useNavigate()
   const adm = user.nivel >= 5
+  const cred = !!user.credito
   return (
     <div id="app-shell" style={{ display: 'flex', width: '100%', height: '100vh', overflow: 'hidden' }}>
       <nav className="sidebar">
@@ -99,13 +101,20 @@ export default function Layout() {
           {adm && <Item to="/" end icon={I.home}>Painel</Item>}
           {adm && <>
             <div className="nav-section-label">Frentes</div>
-            {FRENTES.map((f) => <Item key={f.key} to={`/frente/${f.key}`} icon={f.icon}>{f.label}</Item>)}
+            {FRENTES.map((f) => <Item key={f.key} to={`/frente/${f.key}`} dot={f.cor}>{f.label}</Item>)}
             <div className="nav-section-label">Gestão</div>
             <Item to="/agenda" icon={I.cal}>Agenda</Item>
             <Item to="/pessoas" icon={I.users}>Pessoas e parceiros</Item>
           </>}
-          <div className="nav-section-label">Produtividade</div>
-          <Item to="/pilott" icon={I.pilott}>Pilott</Item>
+          {cred && <>
+            <div className="nav-section-label">Crédito · Operações</div>
+            <Item to="/credito/mesa" icon={I.coin}>Mesa de Crédito</Item>
+            <Item to="/credito/parametrizacao" icon={I.sliders}>Parametrização</Item>
+          </>}
+          {(adm || !cred) && <>
+            <div className="nav-section-label">Produtividade</div>
+            <Item to="/pilott" icon={I.pilott}>Pilott</Item>
+          </>}
           <div className="nav-section-label">Cadastros</div>
           <Item to="/clientes" icon={I.building}>Clientes</Item>
           {adm && <><div className="nav-section-label">Acompanhamento</div><Soon>Dossiê</Soon></>}
