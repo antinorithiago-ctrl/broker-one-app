@@ -1,5 +1,5 @@
 // Ícones exclusivos da plataforma Blue3 Empresas.
-// Desenhados em grade 24×24, só contorno (stroke), pontas arredondadas — use com <Icon d={...} sw={1.9} />.
+// Desenhados em grade 24×24, só contorno (stroke), pontas arredondadas — use com <Icon d={...} sw={1.8} />.
 // Cada frente tem o seu; o Pilott é um volante de corrida (fundo reto, raios em T e marca de centro no topo).
 export const B3_ICONS = {
   // Câmbio e Derivativos: cédulas empilhadas (nota da frente com medalhão central e outra nota atrás)

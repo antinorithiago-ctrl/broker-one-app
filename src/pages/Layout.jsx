@@ -5,11 +5,12 @@ import { api } from '../api'
 import { Icon, ICONS, Modal, Field, useToast } from '../ui'
 import { initials } from '../format'
 import { FRENTES } from '../frentes'
+import { B3_ICONS } from '../icons'
 
 const I = {
   home: 'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2zM9 22V12h6v10',
   users: 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75',
-  pilott: 'M3 4h6v16H3zM10.5 4h6v10h-6zM18 4h3v7h-3z',
+  pilott: B3_ICONS.pilott,
   cal: 'M3 6a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2zM16 2v4M8 2v4M3 10h18',
   folder: 'M3 6a2 2 0 012-2h4l2 3h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z',
   building: 'M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1',
@@ -18,10 +19,10 @@ const I = {
   logout: 'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9',
 }
 
-function Item({ to, icon, children, end, dot }) {
+function Item({ to, icon, children, end }) {
   return (
     <NavLink to={to} end={end} className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>
-      {dot ? <span className="nav-dot" style={{ background: dot }} /> : <Icon d={icon} sw={1.9} />}{children}
+      <Icon d={icon} sw={1.8} size={17} />{children}
     </NavLink>
   )
 }
@@ -101,7 +102,7 @@ export default function Layout() {
           {adm && <Item to="/" end icon={I.home}>Painel</Item>}
           {adm && <>
             <div className="nav-section-label">Frentes</div>
-            {FRENTES.map((f) => <Item key={f.key} to={`/frente/${f.key}`} dot={f.cor}>{f.label}</Item>)}
+            {FRENTES.map((f) => <Item key={f.key} to={`/frente/${f.key}`} icon={f.icon}>{f.label}</Item>)}
             <div className="nav-section-label">Gestão</div>
             <Item to="/agenda" icon={I.cal}>Agenda</Item>
             <Item to="/pessoas" icon={I.users}>Pessoas e parceiros</Item>

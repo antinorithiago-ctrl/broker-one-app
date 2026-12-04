@@ -47,7 +47,7 @@ export default function Home() {
             return (
               <div key={f.key} className="card click" onClick={() => nav(`/frente/${f.key}`)}>
                 <div className="frente-head">
-                  <div className="frente-icon" style={{ background: m.cor }}><Icon d={m.icon} size={17} /></div>
+                  <div className="frente-icon" style={{ background: m.cor }}><Icon d={m.icon} size={21} sw={1.8} /></div>
                   <div className="frente-name">{f.label}</div>
                 </div>
                 <div className="stat-row">
